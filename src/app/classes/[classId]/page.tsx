@@ -17,6 +17,10 @@ type Props = {
 };
 
 const baseUrl = `https://${SITE.primaryDomain}`;
+const isArchivedClass = (item: { startDate: string; endDate?: string }) => {
+  const end = item.endDate || item.startDate;
+  return /^\d{4}-\d{2}-\d{2}$/.test(end) && end < new Date().toISOString().slice(0, 10);
+};
 const classImage = "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=80";
 
 // Only published class IDs are emitted as static pages.
@@ -36,6 +40,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: "The requested class could not be found.",
     };
   }
+
+  if (isArchivedClass(classInfo)) return { title: `${classInfo.title} (Archived)`, description: "This intake has ended. See the current classes and tuition on Falowen.", robots: { index: false, follow: true } };
 
   const description = `${classInfo.title}. ${classInfo.language} ${classInfo.level} starts ${formatDatePretty(classInfo.startDate)} at ${classInfo.location}.`;
 
@@ -74,7 +80,18 @@ export default async function ClassDetailPage({ params }: Props) {
     notFound();
   }
 
-  const tuition = classInfo.tuitionFee ?? tuitionFeesGHS[classInfo.level];
+  if (isArchivedClass(classInfo)) {
+    return <Container><section className="py-10 sm:py-14"><div className="rounded-3xl border border-black/10 bg-white p-6 sm:p-8">
+      <p className="text-sm font-semibold text-neutral-500">Archived intake</p>
+      <h1 className="mt-2 text-2xl font-semibold">{classInfo.title}</h1>
+      <p className="mt-4">This intake has ended. Historical schedules and tuition are not current offers.</p>
+      <p className="mt-2">For current tuition, available classes and enrollment, visit Falowen.</p>
+      <Link className="mt-5 inline-block font-semibold underline" href="/classes">View available classes</Link>
+      <a className="mt-5 block font-semibold underline" href="https://www.falowen.app/signup">Register on Falowen</a>
+    </div></section></Container>;
+  }
+
+  const tuition = classInfo.language === "German" ? tuitionFeesGHS[classInfo.level] : classInfo.tuitionFee ?? tuitionFeesGHS[classInfo.level];
   const examFee = classInfo.examFee ?? goetheExamFeesGHS[classInfo.level];
   // An export is immutable; avoid freezing a misleading agreement date at build time.
   const agreementDate = "the date of enrollment";

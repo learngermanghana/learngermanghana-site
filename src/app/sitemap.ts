@@ -35,7 +35,11 @@ const staticRoutes = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const classRoutes = upcomingClasses.map((item) => ({
+  const today = now.toISOString().slice(0, 10);
+  const classRoutes = upcomingClasses.filter(item => {
+    const end = item.endDate || item.startDate;
+    return !/^\d{4}-\d{2}-\d{2}$/.test(end) || end >= today;
+  }).map((item) => ({
     url: `${baseUrl}${getClassPath(item.id)}`,
     lastModified: now,
     changeFrequency: "weekly" as const,
