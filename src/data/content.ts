@@ -9,7 +9,7 @@ export const courses: { level: ClassLevel; title: string; desc: string }[] = [
 ];
 
 export const tuitionFeesGHS: Record<ClassLevel, number | null> = {
-  A1: 2800,
+  A1: 3000,
   A2: 3000,
   B1: 3000,
   B2: 3000,
@@ -107,7 +107,7 @@ export const upcomingClasses: ClassItem[] = [
       { day: "Friday", time: "11:00 am – 12:00 pm" },
     ],
     bonus: ["Free exam preparation", "Access to the Falowen App"],
-    tuitionFee: 2800,
+    tuitionFee: tuitionFeesGHS.A1 ?? undefined,
   },
   {
     id: "a1-german-accra-2026-04-15",
@@ -127,7 +127,7 @@ export const upcomingClasses: ClassItem[] = [
       { day: "Wednesday", time: "2:00 pm – 3:00 pm" },
     ],
     bonus: ["Free exam preparation", "Access to the Falowen App"],
-    tuitionFee: 2800,
+    tuitionFee: tuitionFeesGHS.A1 ?? undefined,
   },
   {
     id: "a1-german-accra-2026-03-04",
