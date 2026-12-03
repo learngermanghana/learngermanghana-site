@@ -15,7 +15,7 @@ import { SEORelatedLinks } from "@/components/SEORelatedLinks";
 const FAQ_SCHEMA_ENTRIES = [
   {
     question: "How much are your fees?",
-    answer: "A1 classes are 2,800 GHS and A2 to C1 classes are 3,000 GHS. Tuition covers classes only.",
+    answer: "A1 classes are 3,000 GHS and A2 to C1 classes are 3,000 GHS. Tuition covers classes only.",
   },
   {
     question: "How can students pay?",
