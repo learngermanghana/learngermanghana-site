@@ -1,4 +1,6 @@
 import { LINKS, SITE, SOCIAL_LINKS } from "@/lib/site";
+import { tuitionFeesGHS } from "@/data/content";
+const a1Tuition = tuitionFeesGHS.A1?.toLocaleString("en-GH");
 
 export type FAQEntry = {
   category: string;
@@ -17,7 +19,7 @@ export const FAQ_ENTRIES: FAQEntry[] = [
       <>
         <div className="space-y-1">
           <div>
-            • A1: <span className="font-semibold">2,800 GHS</span>
+            • A1: <span className="font-semibold">{a1Tuition} GHS</span>
           </div>
           <div>
             • A2–C1: <span className="font-semibold">3,000 GHS</span>
@@ -45,7 +47,6 @@ export const FAQ_ENTRIES: FAQEntry[] = [
       "ghana",
       "ghs",
       "cedis",
-      "2800",
       "3000",
       "a1",
       "a2",
@@ -59,7 +60,7 @@ export const FAQ_ENTRIES: FAQEntry[] = [
     question: "How can students pay?",
     answer: (
       <>
-        Pay inside your Falowen account after choosing a class. If you need help with payment, contact{" "}
+        Pay inside your Falowen account after choosing a class. For A1, you may pay GHS 3,000 in full or GHS 2,000 initially and GHS 1,000 after one month. If you need help with payment, contact{" "}
         <a className="font-semibold hover:underline" href={`mailto:${SITE.email}`}>
           {SITE.email}
         </a>{" "}
@@ -368,7 +369,7 @@ export const FAQ_ENTRIES: FAQEntry[] = [
                 your skills continuously until B1, after which you can attempt the official exams.
               </li>
               <li>
-                You will begin with A1, which costs <span className="font-semibold">2,800 Ghana cedis</span>.
+                You will begin with A1, which costs <span className="font-semibold">{a1Tuition} Ghana cedis</span>.
               </li>
               <li>
                 The estimated cost for the later stages (A2, B1, B2) is around{" "}
@@ -421,7 +422,7 @@ export const FAQ_ENTRIES: FAQEntry[] = [
                 focus on helping you build your skills gradually until you are ready for the B1 exam.
               </li>
               <li>
-                You will begin with A1, which costs <span className="font-semibold">2,800 Ghana cedis</span>.
+                You will begin with A1, which costs <span className="font-semibold">{a1Tuition} Ghana cedis</span>.
               </li>
               <li>
                 The estimated cost for the following stages (A2 and B1) is around{" "}
@@ -458,7 +459,7 @@ export const FAQ_ENTRIES: FAQEntry[] = [
                 learning directly to A2 without taking the A1 exam.
               </li>
               <li>
-                The course begins with A1, which costs <span className="font-semibold">2,800 Ghana cedis</span>.
+                The course begins with A1, which costs <span className="font-semibold">{a1Tuition} Ghana cedis</span>.
               </li>
               <li>
                 The estimated cost for A2 is around <span className="font-semibold">3,000 cedis</span>, but we do not
