@@ -20,21 +20,27 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 ### Site copy and metadata
 * Update global SEO metadata (title/description/keywords) in `src/app/layout.tsx`.
-* Update homepage hero copy and CTAs in `src/app/page.tsx`.
+* Update the photo-led German homepage in `src/components/ClassroomLanding.tsx`; page metadata lives in `src/app/page.tsx`.
 
 ### Navigation + global links
 * Update the main navigation links in `src/components/Navbar.tsx`.
 * Update external links (Falowen, WhatsApp, register portal) in `src/lib/site.ts`.
 
-## Chat widget setup (cheap bot option)
+## Website WhatsApp contact
 
-Add any hosted chat widget script (for example, Tawk.to, Crisp, Intercom) by setting the environment variable below:
+The global floating **WhatsApp us now** link is provided by `WhatsAppContact.tsx`
+and uses the existing public admissions number from `src/lib/site.ts`. The
+prefilled message includes `learngermanghana.com` so admissions can recognize
+messages from this site. The visitor still chooses whether to send the message.
 
-```bash
-NEXT_PUBLIC_CHAT_WIDGET_SRC="https://embed.tawk.to/your-property-id/your-widget-id"
-```
-
-The script is injected globally via the RootLayout (`src/app/layout.tsx`). Remove the environment variable to disable the widget.
+The existing Google tag receives a `whatsapp_click` event with the button
+source (`floating_whatsapp` or `homepage_cta`) and pathname only when available.
+It is an outbound click, not a confirmed conversation or unique page visitor.
+Configure the appropriate Google Analytics/Ads event reporting in the existing
+Google tag account if detailed traffic or conversion reporting is required.
+There is no new analytics provider, backend, recurring job or per-visitor
+storage. The old `FaqBotWidget.tsx` is retained but no longer rendered by the
+root layout; the dedicated FAQ page is unchanged.
 
 ## AI LinkedIn auto-post for class updates
 
@@ -121,13 +127,14 @@ that is cached for 24 hours. Permanent photography should be resized before it
 is published. Images served by an external CDN can use `unoptimized` when they
 are already web-ready, avoiding a Vercel Image Optimization transformation.
 
-## Sedifex-managed homepage hero
+## Classroom-led homepage
 
-The homepage loads active `home_hero` slides from Sedifex and automatically renders multiple slides as a carousel. If the integration is unavailable, not configured, or returns no slides, the existing local homepage hero is shown.
-
-Configure these server-side environment variables in the deployment environment (do not expose the integration key as a `NEXT_PUBLIC_` variable):
-
-```bash
-SEDIFEX_STORE_ID="YOUR_STORE_ID"
-SEDIFEX_WEBSITE_INTEGRATION_KEY="YOUR_WEBSITE_INTEGRATION_KEY"
-```
+The live homepage now uses `ClassroomLanding.tsx` instead of the old
+`AcademyHero.tsx` rotating slides. The former component remains in the repository
+for rollback. Six optimized, approved WebP copies of the classroom photo set
+from the Falowen learner repository are stored locally in `public/classroom/`
+(approximately 552 KiB together). The redesigned speaking slide is explicitly
+labelled as a lesson-design preview. The homepage links to the canonical
+Falowen class catalogue for current availability and has no new runtime API,
+Sedifex polling, automatic carousel or image-optimization request. The existing
+static export and SEO canonical route remain unchanged.

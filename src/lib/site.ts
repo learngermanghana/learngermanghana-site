@@ -1,4 +1,4 @@
-﻿export const SITE = {
+export const SITE = {
   name: "Learn Language Education Academy",
   brand: "Learn Language Education Academy",
   phoneIntl: "233205706589",
@@ -34,6 +34,14 @@ export const WHATSAPP_LINK =
   `https://api.whatsapp.com/send?phone=${SITE.phoneIntl}&text=` +
   encodeURIComponent(
     "Hello Learn Language Education Academy, I need help with enrollment on Falowen. My name is ____ and my level is (A1/A2/B1)."
+  );
+
+// Distinct site-origin message so admissions can identify actual messages from this website.
+// A native WhatsApp link still opens when JavaScript or analytics is unavailable.
+export const WEBSITE_WHATSAPP_LINK =
+  `https://wa.me/${SITE.phoneIntl}?text=` +
+  encodeURIComponent(
+    "Hello Learn Language Education Academy, I found you through learngermanghana.com and would like to know more about your German classes."
   );
 
 // ✅ Add CTA export back (used across pages)
