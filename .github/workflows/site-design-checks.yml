@@ -36,3 +36,5 @@ jobs:
           test -f out/free-lessons.html
           test -f out/auth/linkedin/callback.html
 
+      - name: Verify classroom landing and website WhatsApp contact
+        run: node scripts/check-classroom-homepage.mjs

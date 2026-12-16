@@ -1,8 +1,8 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import FaqBotWidget from "@/components/FaqBotWidget";
+import { WhatsAppContact } from "@/components/WhatsAppContact";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 
@@ -128,7 +128,7 @@ gtag('config', 'AW-11200479914');`,
         <Navbar />
         <main className="min-h-[70vh]">{children}</main>
         <Footer />
-        <FaqBotWidget />
+        <WhatsAppContact />
       </body>
     </html>
   );
