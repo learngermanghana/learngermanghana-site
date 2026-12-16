@@ -131,9 +131,9 @@ are already web-ready, avoiding a Vercel Image Optimization transformation.
 
 The live homepage now uses `ClassroomLanding.tsx` instead of the old
 `AcademyHero.tsx` rotating slides. The former component remains in the repository
-for rollback. Six optimized, approved WebP copies of the classroom photo set
-from the Falowen learner repository are stored locally in `public/classroom/`
-(approximately 552 KiB together). The redesigned speaking slide is explicitly
+for rollback. The current Falowen classroom photos are stored locally in `public/classroom/`.
+The hero uses a smaller WebP on phones, and desktop and social previews use the
+full-width WebP. The redesigned speaking slide is explicitly
 labelled as a lesson-design preview. The homepage links to the canonical
 Falowen class catalogue for current availability and has no new runtime API,
 Sedifex polling, automatic carousel or image-optimization request. The existing

@@ -1,17 +1,23 @@
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, statSync } from "node:fs";
 
 const home = readFileSync("out/index.html", "utf8");
 const faq = readFileSync("out/faq.html", "utf8");
 const photos = [
-  "ghana-classroom.webp", "classroom-group.webp", "classroom-room.webp",
-  "classroom-study.webp", "online-class.webp", "lesson-design-preview.webp",
+  "falowen-class-hero.webp", "falowen-class-hero-720.webp", "falowen-class-group.webp",
+  "falowen-classroom-awoshie.jpg", "falowen-classroom-study.webp", "falowen-live-german.webp",
+  "lesson-design-preview.webp",
 ];
 
 for (const name of photos) {
   assert.ok(existsSync(`out/classroom/${name}`), `Missing exported classroom image: ${name}`);
   assert.ok(home.includes(`/classroom/${name}`), `Missing homepage classroom image: ${name}`);
 }
+
+assert.match(home, /<source[^>]*media="\(max-width: 600px\)"[^>]*srcSet="\/classroom\/falowen-class-hero-720\.webp"/i);
+assert.ok(statSync("out/classroom/falowen-class-hero-720.webp").size < 70_000);
+assert.match(home, /property="og:image" content="[^"]+\/falowen-class-hero\.webp"/);
+assert.match(home, /name="twitter:image" content="[^"]+\/falowen-class-hero\.webp"/);
 
 for (const [name, html] of [["homepage", home], ["FAQ", faq]]) {
   const contactTag = html.match(/<a\b[^>]*aria-label="WhatsApp us now"[^>]*>/)?.[0];
