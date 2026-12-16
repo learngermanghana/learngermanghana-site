@@ -11,13 +11,13 @@ export const metadata: Metadata = {
     description: "German classes online and in Accra, free placement testing, independent Goethe-style exam practice and Falowen books.",
     url: "/",
     type: "website",
-    images: [{ url: "/classroom/ghana-classroom.webp", alt: "Learn Language Education Academy classroom" }],
+    images: [{ url: "/classroom/falowen-class-hero.webp", alt: "Learn Language Education Academy classroom" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Learn German from Anywhere | Learn Language Education Academy",
     description: "Classes, placement tests, Goethe-style exam practice and German books powered by Falowen.",
-    images: ["/classroom/ghana-classroom.webp"],
+    images: ["/classroom/falowen-class-hero.webp"],
   },
 };
 

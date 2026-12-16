@@ -10,11 +10,11 @@ const modes = [
   {
     title: "In-person classes",
     description: "Learn with your teacher and fellow students in our classroom in Awoshie, Accra.",
-    image: "/classroom/classroom-study.webp",
+    image: "/classroom/falowen-classroom-study.webp",
     alt: "Learners working together at the academy",
     caption: "Awoshie, Accra",
-    width: 1000,
-    height: 750,
+    width: 960,
+    height: 720,
     href: LINKS.classes,
     action: "Find a class",
     event: "classes",
@@ -22,11 +22,11 @@ const modes = [
   {
     title: "Live online classes",
     description: "Join interactive lessons, practise speaking and get guidance from your tutor wherever you are.",
-    image: "/classroom/online-class.webp",
+    image: "/classroom/falowen-live-german.webp",
     alt: "An interactive Falowen German lesson during an online class",
     caption: "Online lesson",
-    width: 1200,
-    height: 675,
+    width: 1120,
+    height: 630,
     href: LINKS.classes,
     action: "See online classes",
     event: "classes",
@@ -78,14 +78,17 @@ export function ClassroomLanding() {
           </div>
           <div className="school-photo-mosaic">
             <figure className="school-main-photo">
-              <Image src="/classroom/ghana-classroom.webp" alt="Learners studying together at Learn Language Education Academy" width={1400} height={843} priority sizes="(max-width: 720px) 100vw, 52vw" />
+              <picture>
+                <source media="(max-width: 600px)" srcSet="/classroom/falowen-class-hero-720.webp" />
+                <Image src="/classroom/falowen-class-hero.webp" alt="Learners studying together at Learn Language Education Academy" width={1400} height={843} loading="eager" fetchPriority="high" />
+              </picture>
               <figcaption>Learn together in Accra</figcaption>
             </figure>
             <figure>
-              <Image src="/classroom/classroom-group.webp" alt="Students learning in a group in the classroom" width={850} height={765} sizes="(max-width: 720px) 48vw, 26vw" />
+              <Image src="/classroom/falowen-class-group.webp" alt="Students learning in a group in the classroom" width={720} height={648} sizes="(max-width: 720px) 48vw, 26vw" />
             </figure>
             <figure>
-              <Image src="/classroom/classroom-room.webp" alt="The academy classroom" width={850} height={638} sizes="(max-width: 720px) 48vw, 26vw" />
+              <Image src="/classroom/falowen-classroom-awoshie.jpg" alt="The academy classroom" width={1200} height={900} sizes="(max-width: 720px) 48vw, 26vw" />
             </figure>
           </div>
         </section>
@@ -163,7 +166,7 @@ export function ClassroomLanding() {
               <a href="https://blog.falowen.app/" className="school-link">German learning blog <span aria-hidden="true">→</span></a>
             </div>
           </div>
-          <Image src="/classroom/classroom-group.webp" alt="A group of learners at the academy" width={850} height={765} sizes="(max-width: 720px) 100vw, 34vw" />
+          <Image src="/classroom/falowen-class-group.webp" alt="A group of learners at the academy" width={720} height={648} sizes="(max-width: 720px) 100vw, 34vw" />
         </section>
         <section className="school-final" aria-labelledby="school-final-heading">
           <div><h2 id="school-final-heading">Ready to start learning?</h2><p>Find your next class or speak directly with our admissions team.</p></div>

@@ -24,7 +24,9 @@
 .school-photo-mosaic figure,.school-mode-photo { margin:0; min-width:0; overflow:hidden; position:relative; border-radius:12px; background:#dce1e3; }
 .school-photo-mosaic figure { aspect-ratio:2/1; }
 .school-photo-mosaic .school-main-photo { grid-column:1/-1; aspect-ratio:1.82; border-radius:18px 18px 11px 11px; }
+.school-main-photo picture { display:block; width:100%; height:100%; }
 .school-photo-mosaic img,.school-mode-photo img { display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
+.school-photo-mosaic figure:nth-child(2) img,.school-mode-photo:not(.school-screen-photo) img { object-position:center 40%; }
 .school-photo-mosaic figcaption,.school-mode-photo figcaption { position:absolute; bottom:12px; left:12px; padding:7px 10px; max-width:calc(100% - 24px); background:#fff; color:var(--school-ink); border-radius:6px; font-size:12px; font-weight:750; line-height:1.4; box-shadow:0 2px 12px #0002; }
 .school-quickbar { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; align-items:center; gap:22px; padding:20px 24px; border:1px solid var(--school-line); background:#fff; border-radius:13px; }
 .school-quickbar>div { min-width:0; display:flex; flex-direction:column; gap:5px; padding-right:16px; border-right:1px solid var(--school-line); }
