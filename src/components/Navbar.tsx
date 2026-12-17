@@ -9,7 +9,7 @@ import { SITE, LINKS } from "@/lib/site";
 const navItems = [
   { label: "Home", href: "/" },
   { label: "Upcoming Classes", href: LINKS.classes },
-  { label: "Study in Germany", href: "/study-in-germany" },
+  { label: "Study Abroad", href: "/study-abroad" },
   { label: "German Books", href: LINKS.books },
   { label: "German Music", href: LINKS.music },
   { label: "Goethe Sample Tests", href: LINKS.exams },
@@ -36,7 +36,7 @@ export function Navbar() {
         </Link>
         <nav aria-label="Main navigation" className="hidden items-center gap-2 text-[12px] font-bold text-[#405675] xl:flex 2xl:gap-3">
           {navItems.map((item) => item.href.startsWith("/") ?
-            <Link key={item.label} href={item.href} aria-current={pathname === item.href ? "page" : undefined} className={`whitespace-nowrap hover:text-[#075cf1] ${item.href === "/study-in-germany" ? "rounded-md bg-[#eaf1ff] px-2 py-2 text-[#174bbb]" : ""}`}>{item.label}</Link> :
+            <Link key={item.label} href={item.href} aria-current={(pathname === item.href || (item.href === "/study-abroad" && pathname.startsWith("/study-in-"))) ? "page" : undefined} className={`whitespace-nowrap hover:text-[#075cf1] ${item.href === "/study-abroad" ? "rounded-md bg-[#eaf1ff] px-2 py-2 text-[#174bbb]" : ""}`}>{item.label}</Link> :
             <a key={item.label} href={item.href} className="whitespace-nowrap hover:text-[#075cf1]">{item.label}</a>)}
         </nav>
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
@@ -51,14 +51,14 @@ export function Navbar() {
       <div className="border-t border-[#e8edf5] px-3 py-1.5 sm:px-6 xl:hidden">
         <div className="mx-auto grid max-w-[1320px] grid-cols-2 gap-2">
           <a href={LINKS.music} className="flex items-center justify-center gap-1.5 rounded-lg bg-[#f3efff] px-2 py-2 text-center text-xs font-extrabold text-[#5336a9] hover:bg-[#e9e1ff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5336a9]"><span aria-hidden="true">♫</span> German Music</a>
-          <Link href="/study-in-germany" onClick={() => setOpen(false)} aria-current={pathname === "/study-in-germany" ? "page" : undefined} className="flex items-center justify-center rounded-lg bg-[#eaf1ff] px-2 py-2 text-center text-xs font-extrabold text-[#174bbb] hover:bg-[#dce8ff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#174bbb]">Study in Germany <span aria-hidden="true" className="ml-1">→</span></Link>
+          <Link href="/study-abroad" onClick={() => setOpen(false)} aria-current={(pathname === "/study-abroad" || pathname.startsWith("/study-in-")) ? "page" : undefined} className="flex items-center justify-center rounded-lg bg-[#eaf1ff] px-2 py-2 text-center text-xs font-extrabold text-[#174bbb] hover:bg-[#dce8ff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#174bbb]">Study Abroad <span aria-hidden="true" className="ml-1">→</span></Link>
         </div>
       </div>
       {open ? (
         <nav id="academy-nav-menu" aria-label="Mobile navigation" className="mx-auto max-w-[1320px] border-t border-[#e8edf5] bg-white px-4 py-3 xl:hidden">
           {[...navItems, ...mobileExtras].map((item) => (
             item.href.startsWith("/") ?
-              <Link key={item.label} href={item.href} onClick={() => setOpen(false)} aria-current={pathname === item.href ? "page" : undefined} className="block rounded-xl px-3 py-3 text-sm font-semibold text-[#203b61] hover:bg-[#eff5ff]">{item.label}</Link> :
+              <Link key={item.label} href={item.href} onClick={() => setOpen(false)} aria-current={(pathname === item.href || (item.href === "/study-abroad" && pathname.startsWith("/study-in-"))) ? "page" : undefined} className="block rounded-xl px-3 py-3 text-sm font-semibold text-[#203b61] hover:bg-[#eff5ff]">{item.label}</Link> :
               <a key={item.label} href={item.href} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-3 text-sm font-semibold text-[#203b61] hover:bg-[#eff5ff]">{item.label}</a>
           ))}
         </nav>

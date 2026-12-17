@@ -158,17 +158,22 @@ export function ClassroomLanding() {
         </section>
         <section className="school-study" aria-labelledby="school-study-heading">
           <div className="school-study-copy">
-            <h2 id="school-study-heading">Planning to study in Germany?</h2>
-            <p>Get guidance on university applications, document preparation and student visa interviews.</p>
+            <h2 id="school-study-heading">Planning to study abroad?</h2>
+            <p>Get guidance on university applications, documents and student visa preparation for Germany, Austria and Switzerland.</p>
             <ul>
               <li>Bachelor’s and Master’s programmes</li>
               <li>Document reviews, form assistance and visa interview preparation</li>
             </ul>
-            <Link href="/study-in-germany" className="school-button">Explore study &amp; visa support <span aria-hidden="true">→</span></Link>
+            <div className="school-academy-links">
+              <Link href="/study-in-germany" className="school-link">Germany →</Link>
+              <Link href="/study-in-austria" className="school-link">Austria →</Link>
+              <Link href="/study-in-switzerland" className="school-link">Switzerland →</Link>
+            </div>
+            <Link href="/study-abroad" className="school-button">Explore study &amp; visa support <span aria-hidden="true">→</span></Link>
           </div>
           <figure>
-            <Image src="/classroom/falowen-class-group.webp" alt="Learners at our academy in Accra" width={720} height={648} sizes="(max-width: 720px) 100vw, 35vw" />
-            <figcaption>Learn Language Education Academy · Accra</figcaption>
+            <Image src="/study/campus-student-germany.webp" alt="Student with a book and backpack on a university campus" width={1125} height={750} sizes="(max-width: 720px) 100vw, 35vw" />
+            <figcaption>Illustrative campus photo · RDNE Stock project / Pexels</figcaption>
           </figure>
         </section>
         <section className="school-section" id="learning-tools" aria-labelledby="school-tools-heading">

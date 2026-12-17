@@ -60,8 +60,8 @@ export default function ContactPage() {
 
         <section aria-labelledby="study-support-contact" className="mt-6 rounded-3xl border border-[#dbe4f4] bg-[#f0f5fc] p-6">
           <h2 id="study-support-contact" className="text-lg font-bold text-[#142138]">Need university or student visa application support?</h2>
-          <p className="mt-2 text-sm leading-6 text-[#536176]">Get assistance with study options, forms, document review and interview preparation separately from German class registration.</p>
-          <Link href="/study-in-germany" className="mt-4 inline-flex rounded-xl bg-[#174bbb] px-4 py-3 text-sm font-bold text-white hover:bg-[#13377f]">Study in Germany from Ghana <span className="ml-2" aria-hidden="true">→</span></Link>
+          <p className="mt-2 text-sm leading-6 text-[#536176]">Get independent help with study options, forms, document review and interview preparation for Germany, Austria and Switzerland.</p>
+          <Link href="/study-abroad" className="mt-4 inline-flex rounded-xl bg-[#174bbb] px-4 py-3 text-sm font-bold text-white hover:bg-[#13377f]">Explore study abroad support <span className="ml-2" aria-hidden="true">→</span></Link>
         </section>
 
         <LocationMap
