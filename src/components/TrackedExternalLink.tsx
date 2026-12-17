@@ -11,7 +11,7 @@ declare global {
 type Props = AnchorHTMLAttributes<HTMLAnchorElement> & {
   href: string;
   eventLabel: "classes" | "books" | "goethe_sample_tests" | "placement_test" | "visitor_guide" | "register" | "music" | "games" | "chatgpt" | "professional_german" | "whatsapp";
-  eventSource: "hero" | "learning_paths" | "navigation" | "footer" | "homepage_cta" | "floating_whatsapp" | "study_in_germany";
+  eventSource: "hero" | "learning_paths" | "navigation" | "footer" | "homepage_cta" | "floating_whatsapp" | "study_in_germany" | "study_abroad";
 };
 
 /**

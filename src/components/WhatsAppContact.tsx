@@ -2,15 +2,22 @@
 
 import { usePathname } from "next/navigation";
 import { TrackedExternalLink } from "@/components/TrackedExternalLink";
-import { STUDY_GERMANY_WHATSAPP_LINK, WEBSITE_WHATSAPP_LINK } from "@/lib/site";
+import { studyGermanyWhatsAppLink, WEBSITE_WHATSAPP_LINK } from "@/lib/site";
 
 export function WhatsAppContact() {
   const pathname = usePathname();
-  const isStudyPage = pathname.replace(/\/$/, "") === "/study-in-germany";
+  const path = pathname.replace(/\/$/, "");
+  const interests: Record<string, string> = {
+    "/study-in-germany": "studying in Germany",
+    "/study-in-austria": "studying in Austria",
+    "/study-in-switzerland": "studying in Switzerland",
+    "/study-abroad": "study abroad support for Germany, Austria or Switzerland",
+  };
+  const interest = interests[path];
   return (
     <aside aria-label="Contact Learn Language Education Academy" className="fixed z-50" style={{ bottom: "max(16px, env(safe-area-inset-bottom))", right: "max(16px, env(safe-area-inset-right))" }}>
       <TrackedExternalLink
-        href={isStudyPage ? STUDY_GERMANY_WHATSAPP_LINK : WEBSITE_WHATSAPP_LINK}
+        href={interest ? studyGermanyWhatsAppLink(interest) : WEBSITE_WHATSAPP_LINK}
         eventLabel="whatsapp"
         eventSource="floating_whatsapp"
         target="_blank"

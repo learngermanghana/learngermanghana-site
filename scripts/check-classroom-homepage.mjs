@@ -112,7 +112,7 @@ for (const url of [
 ]) {
   assert.ok(study.includes(`href="${url}"`), `Missing official resource: ${url}`);
 }
-assert.ok(readFileSync("out/contact.html", "utf8").includes('href="/study-in-germany"'));
+assert.ok(readFileSync("out/contact.html", "utf8").includes('href="/study-abroad"'));
 assert.ok(!readFileSync("out/robots.txt", "utf8").includes("Disallow: /study-in-germany"));
 assert.ok(readFileSync("out/sitemap.xml", "utf8").includes(`<loc>${canonical}</loc>`));
 console.log("Study in Germany technical SEO, structured data, crawlability and source links passed.");
@@ -132,3 +132,52 @@ assert.match(home, /href="https:\/\/www\.falowen\.app\/signup\?program=german"[^
 const b2Page = readFileSync("out/classes/b2-german-online-self-learning.html", "utf8");
 assert.ok(b2Page.includes("https://www.falowen.app/signup?program=german&amp;level=B2&amp;class=B2+Munich+Klasse"));
 console.log("Learn German Ghana name, canonical, study formats and Falowen enrolment links passed.");
+
+const sitemap = readFileSync("out/sitemap.xml", "utf8");
+const hub = readFileSync("out/study-abroad.html", "utf8");
+const countries = [
+  ["Germany", "germany", "campus-student-germany.webp", "https://www.uni-assist.de/en/how-to-apply/"],
+  ["Austria", "austria", "campus-student-austria.webp", "https://studyinaustria.at/en/plan-your-studies/application-and-admission"],
+  ["Switzerland", "switzerland", "campus-students-switzerland.webp", "https://www.swissuniversities.ch/en/topics/studying/admission-to-universities/countries-1"],
+];
+assert.ok(hub.includes('rel="canonical" href="https://www.learngermanghana.com/study-abroad"'));
+assert.ok(sitemap.includes("<loc>https://www.learngermanghana.com/study-abroad</loc>"));
+assert.ok(home.includes('href="/study-abroad"'));
+assert.ok(home.match(/<section class="school-study"[\s\S]*?<\/section>/)?.[0].includes("/study/campus-student-germany.webp"));
+for (const [country, slug, photo, source] of countries) {
+  const route = `/study-in-${slug}`;
+  const canonical = `https://www.learngermanghana.com${route}`;
+  const page = readFileSync(`out${route}.html`, "utf8");
+  assert.ok(home.includes(`href="${route}"`), "Homepage destination link missing");
+  assert.ok(hub.includes(`href="${route}"`), "Hub destination link missing");
+  assert.ok(page.includes(`rel="canonical" href="${canonical}"`), "Missing self canonical");
+  assert.ok(page.includes(`property="og:url" content="${canonical}"`));
+  assert.ok(page.includes(`Study in ${country} from Ghana`));
+  assert.equal([...page.matchAll(/<h1\b/g)].length, 1);
+  assert.ok(sitemap.includes(`<loc>${canonical}</loc>`));
+  assert.ok(!readFileSync("out/robots.txt", "utf8").includes(`Disallow: ${route}`));
+  assert.ok(page.includes(`href="${source}"`), "Missing country-specific official source");
+  assert.ok(page.includes(`/study/${photo}`), "Missing campus photo");
+  assert.ok(statSync(`out/study/${photo}`).size < 140_000, "Campus image too large");
+  assert.ok(!page.includes("/classroom/falowen-class-group.webp"), "Reused classroom image on study page");
+  const float = page.match(/<a\b[^>]*aria-label="WhatsApp us now"[^>]*>/)?.[0];
+  assert.ok(float);
+  const url = new URL(float.match(/href="([^"]+)"/)[1]);
+  assert.equal(url.origin, "https://wa.me");
+  assert.equal(url.pathname, "/233205706589");
+  assert.ok(url.searchParams.get("text").includes(`studying in ${country}`));
+  const serviceSection = page.match(/<section[^>]*id="study-services"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(serviceSection);
+  const serviceLinks = [...serviceSection.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/g)];
+  assert.equal(serviceLinks.length, 6);
+  for (const link of serviceLinks) {
+    const enquiry = new URL(link[1].replaceAll("&amp;", "&").replaceAll("&#x27;", "'"));
+    assert.equal(enquiry.origin, "https://wa.me");
+    assert.equal(enquiry.pathname, "/233205706589");
+    assert.ok(enquiry.searchParams.get("text").includes(`studying in ${country}`));
+  }
+  assert.ok(page.includes("restricted Google Drive folder"));
+  assert.ok(!/<input[^>]+type="file"/i.test(page));
+  for (const [,other] of countries) assert.ok(page.includes(`href="/study-in-${other}"`));
+}
+console.log("All study destination routes, photographs, source links, canonicals and WhatsApp enquiries passed.");
