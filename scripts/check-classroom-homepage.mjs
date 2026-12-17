@@ -116,3 +116,19 @@ assert.ok(readFileSync("out/contact.html", "utf8").includes('href="/study-in-ger
 assert.ok(!readFileSync("out/robots.txt", "utf8").includes("Disallow: /study-in-germany"));
 assert.ok(readFileSync("out/sitemap.xml", "utf8").includes(`<loc>${canonical}</loc>`));
 console.log("Study in Germany technical SEO, structured data, crawlability and source links passed.");
+
+const homeCanonical = "https://www.learngermanghana.com/";
+assert.equal(new URL(home.match(/rel="canonical" href="([^"]+)"/)[1]).href, homeCanonical, "Academy homepage must keep its own canonical URL");
+assert.match(home, /<title>Learn German Ghana \| German Classes in Accra &amp; Online<\/title>/);
+const homeSchemas = [...home.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
+assert.ok(homeSchemas.some(schema => schema["@type"] === "WebSite" && schema.name === "Learn German Ghana" && schema.url === homeCanonical));
+const modeSection = home.match(/<section[^>]*aria-labelledby="school-modes-heading"[^>]*>[\s\S]*?<\/section>/)?.[0];
+assert.ok(modeSection);
+for (const mode of ["In-person classes", "Live online classes", "Hybrid classes", "Self-study with recorded lectures"]) {
+  assert.ok(modeSection.includes(mode), `Missing academy learning format: ${mode}`);
+}
+assert.ok(modeSection.includes("No live classes are included in the self-study track"));
+assert.match(home, /href="https:\/\/www\.falowen\.app\/signup\?program=german"[^>]*>Register on Falowen/);
+const b2Page = readFileSync("out/classes/b2-german-online-self-learning.html", "utf8");
+assert.ok(b2Page.includes("https://www.falowen.app/signup?program=german&amp;level=B2&amp;class=B2+Munich+Klasse"));
+console.log("Learn German Ghana name, canonical, study formats and Falowen enrolment links passed.");

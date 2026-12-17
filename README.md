@@ -138,3 +138,12 @@ labelled as a lesson-design preview. The homepage links to the canonical
 Falowen class catalogue for current availability and has no new runtime API,
 Sedifex polling, automatic carousel or image-optimization request. The existing
 static export and SEO canonical route remain unchanged.
+
+### Academy branding and Falowen enrolment
+
+Learn German Ghana stays on its original domain and canonical URLs. The homepage
+shows the academy name and the four study formats. Programme registration happens
+on Falowen; individual class pages retain their addresses and pass the relevant
+German level and class choice to Falowen signup. There is no domain migration.
+Run `npm run build && node scripts/check-classroom-homepage.mjs` to check the
+static homepage, canonical, study modes and enrolment links.

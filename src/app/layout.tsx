@@ -62,6 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
     name: SITE.brand,
+    alternateName: SITE.websiteName,
     url: baseUrl.toString(),
     description: "German and French language academy offering tutor-led learning in Awoshie, Accra and online.",
     email: SITE.email,
