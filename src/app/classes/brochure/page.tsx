@@ -3,6 +3,7 @@ import { Container } from "@/components/Container";
 import { BrochurePrintButton } from "@/components/BrochurePrintButton";
 import { tuitionFeesGHS, goetheExamFeesGHS } from "@/data/content";
 import { publicUpcomingClasses as upcomingClasses } from "@/data/classesCatalog";
+import { usesFalowenSelfStudyPricing } from "@/lib/classes";
 import { formatDatePretty } from "@/lib/date";
 import { SITE, WHATSAPP_LINK } from "@/lib/site";
 
@@ -49,7 +50,7 @@ export default function ClassesBrochurePage() {
 
             <div className="mt-6 grid gap-4">
               {upcomingClasses.map((item) => {
-                const tuition = item.tuitionFee ?? tuitionFeesGHS[item.level];
+                const tuition = usesFalowenSelfStudyPricing(item) ? undefined : (item.tuitionFee ?? tuitionFeesGHS[item.level]);
                 const examFee = item.examFee ?? goetheExamFeesGHS[item.level];
                 const examFeeLabel = item.language === "German" ? "Goethe exam fee" : "Exam fee";
                 const examFeeDisplay = examFee ? money(examFee) : "Check with provider";

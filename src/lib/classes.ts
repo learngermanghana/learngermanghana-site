@@ -1,6 +1,11 @@
 import { internalClassInstances, publicUpcomingClasses, toClassItem } from "@/data/classesCatalog";
 import type { ClassItem } from "@/data/content";
 
+// Falowen signup owns current tuition for these self-study offers.
+export function usesFalowenSelfStudyPricing(item: Pick<ClassItem, "language" | "level" | "startDate">): boolean {
+  return item.language === "German" && item.startDate === "Always open" && (item.level === "B2" || item.level === "C1");
+}
+
 export function isScheduledClass(item: ClassItem): boolean {
   if (!item.startDate || item.startDate === "TBA" || item.startDate === "Always open") {
     return false;
