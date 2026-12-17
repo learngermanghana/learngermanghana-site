@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { LINKS, SITE, WEBSITE_WHATSAPP_LINK } from "@/lib/site";
+import { falowenGermanSignup, LINKS, SITE, WEBSITE_WHATSAPP_LINK } from "@/lib/site";
 import { TrackedExternalLink } from "@/components/TrackedExternalLink";
 import "./ClassroomLanding.css";
 
-const REGISTER = "https://www.falowen.app/signup?program=german";
+const REGISTER = falowenGermanSignup();
 const levels = ["A1", "A2", "B1", "B2", "C1", "C2"];
 const modes = [
   {
@@ -13,6 +13,7 @@ const modes = [
     image: "/classroom/falowen-classroom-study.webp",
     alt: "Learners working together at the academy",
     caption: "Awoshie, Accra",
+    isScreen: false,
     width: 960,
     height: 720,
     href: LINKS.classes,
@@ -25,6 +26,7 @@ const modes = [
     image: "/classroom/falowen-live-german.webp",
     alt: "An interactive Falowen German lesson during an online class",
     caption: "Online lesson",
+    isScreen: true,
     width: 1120,
     height: 630,
     href: LINKS.classes,
@@ -32,16 +34,30 @@ const modes = [
     event: "classes",
   },
   {
-    title: "Self-paced learning",
-    description: "Replay recorded lessons and work through structured books, exercises and practice in your own time.",
+    title: "Hybrid classes",
+    description: "Choose a hybrid class to switch between the Awoshie classroom and live online sessions as your schedule changes.",
+    image: "/classroom/falowen-class-group.webp",
+    alt: "A group of learners in the academy’s Accra classroom",
+    caption: "Classroom and online",
+    width: 720,
+    height: 648,
+    href: LINKS.classes,
+    action: "See hybrid classes",
+    event: "classes",
+    isScreen: false,
+  },
+  {
+    title: "Self-study with recorded lectures",
+    description: "Study at your own pace with recorded lectures, guided workbooks and practice on Falowen. No live classes are included in the self-study track.",
     image: "/classroom/lesson-design-preview.webp",
     alt: "Redesigned example of a Falowen German speaking lesson",
     caption: "Lesson design preview",
+    isScreen: true,
     width: 1200,
     height: 554,
-    href: REGISTER,
-    action: "Start learning",
-    event: "register",
+    href: LINKS.classes,
+    action: "See self-study courses",
+    event: "classes",
   },
 ] as const;
 
@@ -67,11 +83,11 @@ export function ClassroomLanding() {
       <div className="school-wrap">
         <section className="school-hero" aria-labelledby="school-home-heading">
           <div className="school-hero-copy">
-            <p className="school-eyebrow">German language school in Ghana &amp; online</p>
-            <h1 id="school-home-heading">Learn German.<br /><span>Build your future.</span></h1>
-            <p className="school-lead">Join classes in Accra or online, practise with structured workbooks and get guidance from real tutors. Learn with our academy and the Falowen app.</p>
+            <p className="school-eyebrow">{SITE.websiteName} · Awoshie, Accra</p>
+            <h1 id="school-home-heading">Learn German in Ghana.<br /><span>Your way.</span></h1>
+            <p className="school-lead">Join us in person in Awoshie, attend live online, choose a hybrid class, or study in your own time with recorded lectures. This is the website of Learn Language Education Academy. Register and start learning on <a href={LINKS.falowen}>Falowen</a>.</p>
             <div className="school-actions">
-              <TrackedExternalLink className="school-button" href={REGISTER} eventLabel="register" eventSource="hero">Register for German <span aria-hidden="true">→</span></TrackedExternalLink>
+              <TrackedExternalLink className="school-button" href={REGISTER} eventLabel="register" eventSource="hero">Register on Falowen <span aria-hidden="true">→</span></TrackedExternalLink>
               <TrackedExternalLink className="school-button school-button-outline" href={LINKS.classes} eventLabel="classes" eventSource="hero">View upcoming classes</TrackedExternalLink>
             </div>
             <Link href="/reviews" className="school-hero-review">Read student reviews <span aria-hidden="true">→</span></Link>
@@ -100,14 +116,14 @@ export function ClassroomLanding() {
         </div>
         <section className="school-section" aria-labelledby="school-modes-heading">
           <div className="school-section-head">
-            <div><h2 id="school-modes-heading">Choose how you learn.</h2><p>One academy, three ways to build your German skills.</p></div>
+            <div><h2 id="school-modes-heading">Choose how you learn.</h2><p>Check each course listing for the formats it offers before registering on Falowen.</p></div>
             <TrackedExternalLink href={LINKS.classes} eventLabel="classes" eventSource="learning_paths" className="school-link">Explore learning options <span aria-hidden="true">→</span></TrackedExternalLink>
           </div>
           <div className="school-mode-grid">
-            {modes.map((mode, index) => (
+            {modes.map(mode => (
               <article className="school-mode" key={mode.title}>
-                <figure className={"school-mode-photo" + (index ? " school-screen-photo" : "")}>
-                  <Image src={mode.image} alt={mode.alt} width={mode.width} height={mode.height} sizes="(max-width: 720px) 100vw, 33vw" />
+                <figure className={"school-mode-photo" + (mode.isScreen ? " school-screen-photo" : "")}>
+                  <Image src={mode.image} alt={mode.alt} width={mode.width} height={mode.height} sizes="(max-width: 720px) 100vw, (max-width: 1000px) 50vw, 25vw" />
                   <figcaption>{mode.caption}</figcaption>
                 </figure>
                 <div className="school-mode-body">

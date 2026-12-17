@@ -10,7 +10,7 @@ import { internalClassInstances } from "@/data/classesCatalog";
 import { getClassById, getClassPath, getDurationWithProgramWeeks, isScheduledClass } from "@/lib/classes";
 import { buildClassSchedule } from "@/lib/classSchedule";
 import { formatDatePretty } from "@/lib/date";
-import { CTA, SITE } from "@/lib/site";
+import { CTA, falowenGermanSignup, SITE } from "@/lib/site";
 
 type Props = {
   params: Promise<{ classId: string }>;
@@ -201,12 +201,13 @@ export default async function ClassDetailPage({ params }: Props) {
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <a
-              href="https://www.falowen.app"
+              href={falowenGermanSignup(classInfo.level,
+                classInfo.startDate === "Always open" && classInfo.level === "B2" ? "B2 Munich Klasse" : classInfo.title)}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center justify-center rounded-2xl border border-black/10 bg-white px-5 py-3 text-sm font-semibold hover:bg-neutral-50"
             >
-              Enroll inside Falowen
+              Register on Falowen
             </a>
             <a
               href="https://register.falowen.app/"

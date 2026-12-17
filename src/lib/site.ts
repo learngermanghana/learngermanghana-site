@@ -1,6 +1,7 @@
 export const SITE = {
   name: "Learn Language Education Academy",
   brand: "Learn Language Education Academy",
+  websiteName: "Learn German Ghana",
   phoneIntl: "233205706589",
   email: "info@falowen.app",
   instagram: "learngermanghana",
@@ -22,6 +23,14 @@ export const LINKS = {
   blog: "https://blog.falowen.app/how-to-ask-simple-questions-in-german/",
   youtubeSubscribe: "https://www.youtube.com/@LLEAGhana?sub_confirmation=1",
 };
+
+// Keep registrations on Falowen, including deep links from preserved class pages.
+export function falowenGermanSignup(level?: string, classChoice?: string) {
+  const params = new URLSearchParams({ program: "german" });
+  if (level && /^[ABC][12]$/.test(level)) params.set("level", level);
+  if (classChoice) params.set("class", classChoice);
+  return `${LINKS.falowen}/signup?${params}`;
+}
 
 export const SOCIAL_LINKS = {
   instagram: "https://www.instagram.com/lleaghana/",
