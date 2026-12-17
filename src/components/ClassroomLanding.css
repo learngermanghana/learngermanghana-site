@@ -116,3 +116,21 @@
   .school-actions { width:100%; }
   .school-actions .school-button { flex:1 1 auto; min-height:46px; font-size:13px; padding:10px 12px; }
 }
+
+/* Keep the study-abroad offer distinct, without competing with the primary language hero. */
+.school-study { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:28px; align-items:center; border-radius:16px; padding:clamp(22px,3.2vw,38px); background:#172b49; color:#fff; overflow:hidden; }
+.school-study-copy { min-width:0; }
+.school-study h2 { font-size:clamp(28px,3.2vw,41px); font-weight:850; line-height:1.12; letter-spacing:-.045em; }
+.school-study p { margin-top:12px; color:#e0eaf6; font-size:15px; line-height:1.65; max-width:560px; }
+.school-study ul { margin:15px 0 19px; display:grid; gap:6px; color:#f0f5fc; font-size:14px; list-style:none; padding:0; }
+.school-study li::before { content:"✓"; color:#ffdc85; font-weight:800; margin-right:9px; }
+.school-study .school-button { background:#ffdc85; color:#142138; border-color:#ffdc85; }
+.school-study .school-button:hover { background:#ffe9b5; }
+.school-study figure { margin:0; min-width:0; position:relative; background:#101f35; border-radius:11px; overflow:hidden; }
+.school-study figure img { display:block; width:100%; height:100%; aspect-ratio:1.7; object-fit:cover; }
+.school-study figcaption { padding:8px 12px; font-size:11px; color:#e0eaf6; }
+@media(max-width:720px) {
+  .school-study { grid-template-columns:1fr; gap:20px; }
+  .school-study figure img { aspect-ratio:2.1; }
+  .school-study .school-button { width:100%; }
+}

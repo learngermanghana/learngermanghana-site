@@ -140,6 +140,21 @@ export function ClassroomLanding() {
             ))}
           </div>
         </section>
+        <section className="school-study" aria-labelledby="school-study-heading">
+          <div className="school-study-copy">
+            <h2 id="school-study-heading">Planning to study in Germany?</h2>
+            <p>Get guidance on suitable university programmes, admission requirements and preparing your application.</p>
+            <ul>
+              <li>Bachelor’s and Master’s programmes</li>
+              <li>English- and German-taught study options</li>
+            </ul>
+            <Link href="/study-in-germany" className="school-button">Explore study opportunities <span aria-hidden="true">→</span></Link>
+          </div>
+          <figure>
+            <Image src="/classroom/falowen-class-group.webp" alt="Learners at our academy in Accra" width={720} height={648} sizes="(max-width: 720px) 100vw, 35vw" />
+            <figcaption>Learn Language Education Academy · Accra</figcaption>
+          </figure>
+        </section>
         <section className="school-section" id="learning-tools" aria-labelledby="school-tools-heading">
           <div className="school-section-head"><div><h2 id="school-tools-heading">Keep learning between classes.</h2><p>Your Falowen learning toolkit.</p></div></div>
           <div className="school-tools-grid">
