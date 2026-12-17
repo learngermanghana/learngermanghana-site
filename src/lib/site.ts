@@ -48,7 +48,7 @@ export const WEBSITE_WHATSAPP_LINK =
 export function studyGermanyWhatsAppLink(interest = "studying in Germany") {
   return `https://wa.me/${SITE.phoneIntl}?text=` +
     encodeURIComponent(
-      `Hello Learn Language Education Academy, I found you through learngermanghana.com and would like to enquire about ${interest}. Could you guide me on the application process?`
+      `Hello Learn Language Education Academy, I found you through learngermanghana.com and would like to enquire about ${interest}. Could you tell me about the next steps and any applicable service fees?`
     );
 }
 

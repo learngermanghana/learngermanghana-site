@@ -54,3 +54,30 @@ for (const interest of ["Bachelor's programmes in Germany", "Master's programmes
 assert.ok(!/<input[^>]+type="file"/i.test(study), "Unexpected file upload");
 assert.ok(readFileSync("out/sitemap.xml", "utf8").includes("/study-in-germany"));
 console.log("Study in Germany static export and enquiry links passed.");
+
+const supportServices = [
+  ["University application support", "university application support"],
+  ["Eligibility assessment", "an academic and university eligibility assessment"],
+  ["Application form assistance", "university or student visa application form assistance"],
+  ["Document review & pre-visa assessment", "a document review and pre-visa appointment assessment"],
+  ["Visa interview preparation", "student visa interview preparation and mock interviews"],
+  ["CV & motivation letter assistance", "CV and motivation letter assistance"],
+];
+const supportSection = study.match(/<section[^>]*id="study-services"[\s\S]*?<\/section>/)?.[0];
+assert.ok(supportSection, "Missing study and visa service section");
+assert.ok(study.includes('href="#study-services"'), "Missing service section shortcut");
+const serviceLinks = [...supportSection.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/g)].map((match) =>
+  new URL(match[1].replaceAll("&amp;", "&").replaceAll("&#x27;", "'"))
+);
+assert.equal(serviceLinks.length, supportServices.length, "Expected one WhatsApp link per service");
+for (const [name, interest] of supportServices) {
+  assert.ok(supportSection.includes(name.replaceAll("&", "&amp;")), `Missing service: ${name}`);
+  const link = serviceLinks.find((url) => url.searchParams.get("text")?.includes(interest));
+  assert.ok(link, `Missing individual service enquiry: ${name}`);
+  assert.equal(link.origin, "https://wa.me");
+  assert.equal(link.pathname, "/233205706589");
+  assert.ok(link.searchParams.get("text").includes("learngermanghana.com"));
+}
+assert.ok(study.includes("You do not have to purchase a full university application package."));
+assert.ok(home.includes("Document reviews, form assistance and visa interview preparation"));
+console.log("Individual university, document and visa support service enquiries passed.");
