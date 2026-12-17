@@ -44,6 +44,16 @@ export const WEBSITE_WHATSAPP_LINK =
     "Hello Learn Language Education Academy, I found you through learngermanghana.com and would like to know more about your German classes."
   );
 
+// University enquiries use the academy's existing WhatsApp number, with no new backend.
+export function studyGermanyWhatsAppLink(interest = "studying in Germany") {
+  return `https://wa.me/${SITE.phoneIntl}?text=` +
+    encodeURIComponent(
+      `Hello Learn Language Education Academy, I found you through learngermanghana.com and would like to enquire about ${interest}. Could you guide me on the application process?`
+    );
+}
+
+export const STUDY_GERMANY_WHATSAPP_LINK = studyGermanyWhatsAppLink();
+
 // ✅ Add CTA export back (used across pages)
 export const CTA = {
   primary: { label: "Register / Contract", href: LINKS.register },

@@ -14,6 +14,7 @@ const staticRoutes = [
   { path: "classes", changeFrequency: "weekly", priority: 0.85 },
   { path: "schedule", changeFrequency: "weekly", priority: 0.8 },
   { path: "courses", changeFrequency: "weekly", priority: 0.8 },
+  { path: "study-in-germany", changeFrequency: "weekly", priority: 0.85 },
   { path: "pricing", changeFrequency: "monthly", priority: 0.75 },
   { path: "lead-capture", changeFrequency: "weekly", priority: 0.8 },
   { path: "placement-test", changeFrequency: "monthly", priority: 0.7 },

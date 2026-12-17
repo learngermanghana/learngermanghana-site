@@ -33,3 +33,24 @@ assert.ok(home.includes('id="school-home-heading"'));
 assert.ok(home.includes('id="german-courses"'));
 assert.ok(home.includes("Lesson design preview"));
 console.log("Classroom homepage and global WhatsApp contact checks passed.");
+
+const study = readFileSync("out/study-in-germany.html", "utf8");
+assert.ok(home.includes('href="/study-in-germany"'), "Missing study page link");
+assert.ok(home.indexOf('id="school-path-heading"') < home.indexOf('id="school-study-heading"'));
+assert.ok(home.indexOf('id="school-study-heading"') < home.indexOf('id="school-tools-heading"'));
+assert.ok(study.includes('id="study-hero-heading"'));
+assert.ok(study.includes("restricted Google Drive folder"));
+const studyContact = study.match(/<a\b[^>]*aria-label="WhatsApp us now"[^>]*>/)?.[0];
+assert.ok(studyContact, "Missing global university enquiry button");
+const studyLink = new URL(studyContact.match(/href="([^"]+)"/)[1]);
+assert.equal(studyLink.origin, "https://wa.me");
+assert.equal(studyLink.pathname, "/233205706589");
+assert.match(studyLink.searchParams.get("text"), /studying in Germany/);
+for (const interest of ["Bachelor's programmes in Germany", "Master's programmes in Germany", "English-taught university programmes in Germany"]) {
+  assert.ok(study.includes(encodeURIComponent(interest).replaceAll("'", "&#x27;")) ||
+    study.includes(encodeURIComponent(interest)),
+    `Missing specific programme enquiry: ${interest}`);
+}
+assert.ok(!/<input[^>]+type="file"/i.test(study), "Unexpected file upload");
+assert.ok(readFileSync("out/sitemap.xml", "utf8").includes("/study-in-germany"));
+console.log("Study in Germany static export and enquiry links passed.");

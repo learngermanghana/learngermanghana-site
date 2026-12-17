@@ -44,6 +44,7 @@ export function Footer() {
               <div className="mt-4 flex flex-col gap-3 text-sm text-white/75">
                 <a href={LINKS.youtubeSubscribe} {...external} className="hover:text-white">Free video lessons ↗</a>
                 <a href="https://blog.falowen.app/" {...external} className="hover:text-white">German learning blog ↗</a>
+                <Link href="/study-in-germany" className="hover:text-white">Study in Germany</Link>
                 <Link href="/reviews" className="hover:text-white">Student reviews</Link>
                 <Link href="/contact" className="hover:text-white">Contact us</Link>
               </div>
