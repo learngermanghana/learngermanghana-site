@@ -54,3 +54,65 @@ for (const interest of ["Bachelor's programmes in Germany", "Master's programmes
 assert.ok(!/<input[^>]+type="file"/i.test(study), "Unexpected file upload");
 assert.ok(readFileSync("out/sitemap.xml", "utf8").includes("/study-in-germany"));
 console.log("Study in Germany static export and enquiry links passed.");
+
+const supportServices = [
+  ["University application support", "university application support"],
+  ["Eligibility assessment", "an academic and university eligibility assessment"],
+  ["Application form assistance", "university or student visa application form assistance"],
+  ["Document review & pre-visa assessment", "a document review and pre-visa appointment assessment"],
+  ["Visa interview preparation", "student visa interview preparation and mock interviews"],
+  ["CV & motivation letter assistance", "CV and motivation letter assistance"],
+];
+const supportSection = study.match(/<section[^>]*id="study-services"[\s\S]*?<\/section>/)?.[0];
+assert.ok(supportSection, "Missing study and visa service section");
+assert.ok(study.includes('href="#study-services"'), "Missing service section shortcut");
+const serviceLinks = [...supportSection.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/g)].map((match) =>
+  new URL(match[1].replaceAll("&amp;", "&").replaceAll("&#x27;", "'"))
+);
+assert.equal(serviceLinks.length, supportServices.length, "Expected one WhatsApp link per service");
+for (const [name, interest] of supportServices) {
+  assert.ok(supportSection.includes(name.replaceAll("&", "&amp;")), `Missing service: ${name}`);
+  const link = serviceLinks.find((url) => url.searchParams.get("text")?.includes(interest));
+  assert.ok(link, `Missing individual service enquiry: ${name}`);
+  assert.equal(link.origin, "https://wa.me");
+  assert.equal(link.pathname, "/233205706589");
+  assert.ok(link.searchParams.get("text").includes("learngermanghana.com"));
+}
+assert.ok(study.includes("You do not have to purchase a full university application package."));
+assert.ok(home.includes("Document reviews, form assistance and visa interview preparation"));
+console.log("Individual university, document and visa support service enquiries passed.");
+
+const canonical = "https://www.learngermanghana.com/study-in-germany";
+assert.match(study, /<title>Study in Germany from Ghana \| University &amp; Visa Support<\/title>/);
+assert.equal([...study.matchAll(/<h1\b/g)].length, 1, "Expected a single primary heading");
+assert.match(study, /<h1[^>]*>Study in Germany\s*<span[^>]*>from Ghana\.<\/span><\/h1>/);
+assert.ok(study.includes(`rel="canonical" href="${canonical}"`), "Missing self canonical");
+assert.match(study, /<meta name="description" content="Study in Germany from Ghana\.[^"]+"\s*\/?\s*>/);
+assert.ok(study.includes(`property="og:url" content="${canonical}"`), "Wrong Open Graph URL");
+const schemas = [...study.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+  .map(match => JSON.parse(match[1]));
+const graph = schemas.find(s => Array.isArray(s["@graph"]))?.["@graph"];
+assert.ok(graph, "Missing structured data");
+const breadcrumb = graph.find(item => item["@type"] === "BreadcrumbList");
+assert.equal(breadcrumb.itemListElement.at(-1).item, canonical);
+const serviceSchema = graph.find(item => item["@type"] === "Service");
+assert.equal(serviceSchema.url, canonical);
+assert.equal(serviceSchema.areaServed.name, "Ghana");
+assert.equal(serviceSchema.hasOfferCatalog.itemListElement.length, 6);
+for (const offer of serviceSchema.hasOfferCatalog.itemListElement) {
+  const service = offer.itemOffered;
+  const id = new URL(service.url).hash.slice(1);
+  assert.ok(study.includes(`id="${id}"`), `Missing service section anchor: ${id}`);
+}
+for (const url of [
+  "https://www.daad-ghana.org/en/study-research-in-germany/eight-steps-to-germany/admission-requirements/",
+  "https://ip.daad.de/deutschland/studienangebote/international-programmes/en/",
+  "https://www.uni-assist.de/en/how-to-apply/",
+  "https://accra.diplo.de/gh-en/service/-visainformation/2615318-2615318",
+]) {
+  assert.ok(study.includes(`href="${url}"`), `Missing official resource: ${url}`);
+}
+assert.ok(readFileSync("out/contact.html", "utf8").includes('href="/study-in-germany"'));
+assert.ok(!readFileSync("out/robots.txt", "utf8").includes("Disallow: /study-in-germany"));
+assert.ok(readFileSync("out/sitemap.xml", "utf8").includes(`<loc>${canonical}</loc>`));
+console.log("Study in Germany technical SEO, structured data, crawlability and source links passed.");
