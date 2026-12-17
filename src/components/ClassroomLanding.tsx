@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { falowenGermanSignup, LINKS, SITE, WEBSITE_WHATSAPP_LINK } from "@/lib/site";
+import { HomeLessonPreview } from "@/components/HomeLessonPreview";
 import { TrackedExternalLink } from "@/components/TrackedExternalLink";
 import "./ClassroomLanding.css";
 
@@ -88,8 +89,9 @@ export function ClassroomLanding() {
             <p className="school-lead">Join us in person in Awoshie, attend live online, choose a hybrid class, or study in your own time with recorded lectures. This is the website of Learn Language Education Academy. Register and start learning on <a href={LINKS.falowen}>Falowen</a>.</p>
             <div className="school-actions">
               <TrackedExternalLink className="school-button" href={REGISTER} eventLabel="register" eventSource="hero">Register on Falowen <span aria-hidden="true">→</span></TrackedExternalLink>
-              <TrackedExternalLink className="school-button school-button-outline" href={LINKS.classes} eventLabel="classes" eventSource="hero">View upcoming classes</TrackedExternalLink>
+              <TrackedExternalLink className="school-button school-button-outline" href={LINKS.classes} eventLabel="classes" eventSource="hero">See upcoming classes</TrackedExternalLink>
             </div>
+            <HomeLessonPreview />
             <Link href="/reviews" className="school-hero-review">Read student reviews <span aria-hidden="true">→</span></Link>
           </div>
           <div className="school-photo-mosaic">

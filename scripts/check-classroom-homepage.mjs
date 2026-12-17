@@ -181,3 +181,11 @@ for (const [country, slug, photo, source] of countries) {
   for (const [,other] of countries) assert.ok(page.includes(`href="/study-in-${other}"`));
 }
 console.log("All study destination routes, photographs, source links, canonicals and WhatsApp enquiries passed.");
+
+const hero = home.match(/<section[^>]*aria-labelledby="school-home-heading"[^>]*>[\s\S]*?<\/section>/)?.[0];
+assert.ok(hero);
+assert.match(hero, /href="https:\/\/www\.falowen\.app\/classes"[^>]*>See upcoming classes<\/a>/);
+assert.ok(hero.indexOf("See upcoming classes") < hero.indexOf("Watch a sample A1 lesson"));
+assert.ok(home.includes('href="https://www.youtube.com/watch?v=GcGfa1R5c-A"'));
+assert.doesNotMatch(home, /<iframe[^>]+youtube/i, "Do not load the YouTube player before a click");
+console.log("Homepage lesson preview and single Falowen class handoff passed.");
