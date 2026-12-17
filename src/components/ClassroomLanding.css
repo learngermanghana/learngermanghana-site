@@ -127,6 +127,9 @@
 .school-study p { margin-top:12px; color:#e0eaf6; font-size:15px; line-height:1.65; max-width:560px; }
 .school-study ul { margin:15px 0 19px; display:grid; gap:6px; color:#f0f5fc; font-size:14px; list-style:none; padding:0; }
 .school-study li::before { content:"✓"; color:#ffdc85; font-weight:800; margin-right:9px; }
+.school-study .school-academy-links { margin:0 0 18px; gap:10px 20px; }
+.school-study .school-academy-links .school-link { color:#ffdc85; }
+.school-study .school-academy-links .school-link:hover { color:#fff; }
 .school-study .school-button { background:#ffdc85; color:#142138; border-color:#ffdc85; }
 .school-study .school-button:hover { background:#ffe9b5; }
 .school-study figure { margin:0; min-width:0; position:relative; background:#101f35; border-radius:11px; overflow:hidden; }
