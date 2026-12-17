@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { JsonLd } from "@/components/JsonLd";
 import { tuitionFeesGHS, goetheExamFeesGHS } from "@/data/content";
-import { getClassPath, getNextIntake, getUpcomingClassesSorted, isScheduledClass } from "@/lib/classes";
+import { usesFalowenSelfStudyPricing, getClassPath, getNextIntake, getUpcomingClassesSorted, isScheduledClass } from "@/lib/classes";
 import { formatDatePretty } from "@/lib/date";
 import { SITE } from "@/lib/site";
 
@@ -54,7 +54,7 @@ export default function ClassesPage() {
   const classesSchema = {
     "@context": "https://schema.org",
     "@graph": getUpcomingClassesSorted().map((item) => {
-      const tuition = item.tuitionFee ?? tuitionFeesGHS[item.level];
+      const tuition = usesFalowenSelfStudyPricing(item) ? undefined : (item.tuitionFee ?? tuitionFeesGHS[item.level]);
       const examFee = item.examFee ?? goetheExamFeesGHS[item.level];
       const classUrl = `${baseUrl}${getClassPath(item.id)}`;
       const schedule = item.meetingDays.map((entry) => `${entry.day}: ${entry.time}`).join("; ");

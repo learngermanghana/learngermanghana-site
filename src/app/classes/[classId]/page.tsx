@@ -7,7 +7,7 @@ import { Container } from "@/components/Container";
 import { JsonLd } from "@/components/JsonLd";
 import { tuitionFeesGHS, goetheExamFeesGHS } from "@/data/content";
 import { internalClassInstances } from "@/data/classesCatalog";
-import { getClassById, getClassPath, getDurationWithProgramWeeks, isScheduledClass } from "@/lib/classes";
+import { usesFalowenSelfStudyPricing, getClassById, getClassPath, getDurationWithProgramWeeks, isScheduledClass } from "@/lib/classes";
 import { buildClassSchedule } from "@/lib/classSchedule";
 import { formatDatePretty } from "@/lib/date";
 import { CTA, falowenGermanSignup, SITE } from "@/lib/site";
@@ -91,12 +91,10 @@ export default async function ClassDetailPage({ params }: Props) {
     </div></section></Container>;
   }
 
-  const tuition = classInfo.language === "German" ? tuitionFeesGHS[classInfo.level] : classInfo.tuitionFee ?? tuitionFeesGHS[classInfo.level];
+  const selfStudy = usesFalowenSelfStudyPricing(classInfo);
+  const tuition = selfStudy ? undefined : (classInfo.language === "German" ? tuitionFeesGHS[classInfo.level] : classInfo.tuitionFee ?? tuitionFeesGHS[classInfo.level]);
   const examFee = classInfo.examFee ?? goetheExamFeesGHS[classInfo.level];
-  // An export is immutable; avoid freezing a misleading agreement date at build time.
-  const agreementDate = "the date of enrollment";
-  const firstInstallment = tuition ? Math.min(tuition, Math.max(2000, Math.ceil(tuition / 2))) : undefined;
-  const remainingBalance = tuition && firstInstallment ? tuition - firstInstallment : undefined;
+  const signupUrl = falowenGermanSignup(classInfo.level, selfStudy && classInfo.level === "B2" ? "B2 Munich Klasse" : classInfo.title);
   const generatedSchedule = buildClassSchedule(classInfo);
 
   const classUrl = `${baseUrl}${getClassPath(classInfo.id)}`;
@@ -201,21 +199,12 @@ export default async function ClassDetailPage({ params }: Props) {
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <a
-              href={falowenGermanSignup(classInfo.level,
-                classInfo.startDate === "Always open" && classInfo.level === "B2" ? "B2 Munich Klasse" : classInfo.title)}
+              href={signupUrl}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center justify-center rounded-2xl border border-black/10 bg-white px-5 py-3 text-sm font-semibold hover:bg-neutral-50"
             >
               Register on Falowen
-            </a>
-            <a
-              href="https://register.falowen.app/"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center justify-center rounded-2xl border border-black/10 bg-white px-5 py-3 text-sm font-semibold hover:bg-neutral-50"
-            >
-              Payment agreement / contract
             </a>
             <a
               href={CTA.help.href}
@@ -240,74 +229,18 @@ export default async function ClassDetailPage({ params }: Props) {
           </div>
 
           <div className="mt-8 rounded-2xl border border-black/10 bg-neutral-50 p-5">
-            <h2 className="text-base font-semibold text-neutral-900">Payment Agreement</h2>
-            <p className="mt-2 text-sm text-neutral-700">
-              This Payment Agreement is entered into on <span className="font-semibold">{agreementDate}</span> for
-              <span className="font-semibold"> {classInfo.title}</span> students of Learn Language Education Academy and
-              Felix Asadu (&ldquo;Teacher&rdquo;).
-            </p>
-
-            <h3 className="mt-4 text-sm font-semibold text-neutral-900">Terms of Payment</h3>
+            <h2 className="text-base font-semibold text-neutral-900">Course access and payment</h2>
             <ul className="mt-2 list-disc space-y-2 pl-5 text-sm text-neutral-700">
-              <li>
-                <span className="font-semibold">Payment Amount:</span> The student agrees to pay a total of
-                <span className="font-semibold"> {tuition ? `GHS ${tuition.toLocaleString("en-GH")}` : "the listed class fee in Falowen"}</span>.
-                The fee is the same regardless of learning mode (online, in person, self-learning, or recorded lectures).
-              </li>
-              <li>
-                <span className="font-semibold">Payment Schedule:</span> Payment may be made in full or in two installments:
-                first installment of <span className="font-semibold">{firstInstallment ? `GHS ${firstInstallment.toLocaleString("en-GH")}` : "as shown in Falowen"}</span>,
-                and the remaining balance of <span className="font-semibold">{remainingBalance ? `GHS ${remainingBalance.toLocaleString("en-GH")}` : "as shown in Falowen"}</span>
-                due one month after the first payment (minimum first installment is <span className="font-semibold">GHS 2,000</span>).
-              </li>
-              <li>
-                <span className="font-semibold">Learning Mode &amp; Attendance Rights:</span> For each scheduled class session,
-                the student may join in person, online, or via recorded lecture, and is responsible for choosing and
-                attending in their preferred way each time.
-              </li>
-              <li>
-                <span className="font-semibold">Class Duration &amp; Contract Term:</span> Each class runs for 10 weeks
-                (~3 months). The Service provides a 6-month contract period from enrollment, during which the student
-                has access to Falowen, even after the 10-week class ends.
-              </li>
-              <li>
-                <span className="font-semibold">Post-Contract Access:</span> After 6 months, continued access requires either
-                an extension at <span className="font-semibold">1,000 GHS per month</span> or enrollment in a new 10-week class
-                at the then-current fee.
-              </li>
-              <li>
-                <span className="font-semibold">Attendance:</span> Attendance is recorded for each session in My Results &amp; Resources.
-              </li>
-              <li>
-                <span className="font-semibold">Certification:</span> Certificates are issued upon successful completion and
-                assignment submission. This is a Certificate of Completion (not a Goethe-Institut certificate).
-                Where official language certification is required, the student must sit the exam at Goethe-Institut
-                (or another recognized provider).
-              </li>
-              <li>
-                <span className="font-semibold">Late Payments:</span> Late payment may lead to revoked access to learning
-                platforms. No refund will be made.
-              </li>
-              <li>
-                <span className="font-semibold">Refunds:</span> Once payment is confirmed and access is granted, no refunds
-                will be provided (except where required by law).
-              </li>
+              <li>The standard paid course term is six months. Check your enrollment dates and payment terms in Falowen.</li>
+              {selfStudy ? (
+                <li>This is self-paced study, not a scheduled live class. Confirm current tuition in Falowen before paying.</li>
+              ) : null}
+              <li>When your paid course ends, you keep your account, progress, results, and access to free resources. The paid parts of the Course Book and Exams Room are locked.</li>
+              <li>Fully paid students can buy 30 more days of self-study at the same level for a one-time GHS 350. It does not include live classes or renew automatically.</li>
+              <li>Joining a new live class is a separate enrollment at that class’s fee.</li>
             </ul>
-
-            <h3 className="mt-4 text-sm font-semibold text-neutral-900">How to Pay</h3>
-            <ul className="mt-2 list-disc space-y-2 pl-5 text-sm text-neutral-700">
-              <li>Primary method: Pay inside your Falowen account after choosing a class under Upcoming Classes.</li>
-              <li>Support: If you have payment issues, contact {SITE.email} or use WhatsApp support on this page.</li>
-            </ul>
-
-            <h3 className="mt-4 text-sm font-semibold text-neutral-900">Class Level &amp; Start Date</h3>
-            <p className="mt-2 text-sm text-neutral-700">
-              Fees and dates vary by level and cohort. Confirm your level and start date in Falowen under Upcoming
-              Classes before paying.
-            </p>
-
-            <p className="mt-3 text-sm font-medium text-neutral-800">
-              By making any payment, you acknowledge and agree to the terms of this Payment Agreement.
+            <p className="mt-3 text-sm text-neutral-700">
+              <a href={signupUrl} className="font-semibold underline">Review your enrollment and payment terms in Falowen</a> before paying.
             </p>
           </div>
         </div>

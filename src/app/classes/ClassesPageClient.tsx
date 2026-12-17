@@ -8,7 +8,7 @@ import { Container } from "@/components/Container";
 import { YouTubeSubscribeButton } from "@/components/YouTubeSubscribeButton";
 import { tuitionFeesGHS, goetheExamFeesGHS } from "@/data/content";
 import { publicUpcomingClasses as upcomingClasses } from "@/data/classesCatalog";
-import { getClassPath, getDurationWithProgramWeeks, getNextIntake } from "@/lib/classes";
+import { usesFalowenSelfStudyPricing, getClassPath, getDurationWithProgramWeeks, getNextIntake } from "@/lib/classes";
 import { formatDatePretty, getDaysUntilStart } from "@/lib/date";
 import { SITE } from "@/lib/site";
 
@@ -153,7 +153,7 @@ export default function ClassesPage() {
               const examFee = c.examFee ?? goetheExamFeesGHS[c.level];
               const formatLabel = getFormatLabel(c.format);
               const isAlwaysOpen = c.startDate === "Always open";
-              const effectiveTuition = c.tuitionFee ?? tuition;
+              const effectiveTuition = usesFalowenSelfStudyPricing(c) ? undefined : (c.tuitionFee ?? tuition);
               const daysUntilStart = getDaysUntilStart(c.startDate);
               const headerTheme = getClassHeaderTheme(c.language, formatLabel);
 
