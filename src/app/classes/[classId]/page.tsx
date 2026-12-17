@@ -94,7 +94,8 @@ export default async function ClassDetailPage({ params }: Props) {
   const selfStudy = usesFalowenSelfStudyPricing(classInfo);
   const tuition = selfStudy ? undefined : (classInfo.language === "German" ? tuitionFeesGHS[classInfo.level] : classInfo.tuitionFee ?? tuitionFeesGHS[classInfo.level]);
   const examFee = classInfo.examFee ?? goetheExamFeesGHS[classInfo.level];
-  const signupUrl = falowenGermanSignup(classInfo.level, selfStudy && classInfo.level === "B2" ? "B2 Munich Klasse" : classInfo.title);
+  const classChoice = selfStudy ? (classInfo.level === "B2" ? "B2 Munich Klasse" : "C1 Self-learning") : classInfo.title;
+  const signupUrl = falowenGermanSignup(classInfo.level, classChoice);
   const generatedSchedule = buildClassSchedule(classInfo);
 
   const classUrl = `${baseUrl}${getClassPath(classInfo.id)}`;
