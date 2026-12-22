@@ -189,3 +189,16 @@ assert.ok(hero.indexOf("See upcoming classes") < hero.indexOf("Watch a sample A1
 assert.ok(home.includes('href="https://www.youtube.com/watch?v=GcGfa1R5c-A"'));
 assert.doesNotMatch(home, /<iframe[^>]+youtube/i, "Do not load the YouTube player before a click");
 console.log("Homepage lesson preview and single Falowen class handoff passed.");
+
+assert.ok(!existsSync("out/tutors.html") && !existsSync("out/tutors/index.html"), "Do not export a duplicate tutors page");
+assert.doesNotMatch(readFileSync("out/sitemap.xml", "utf8"), /<loc>[^<]*\/tutors\/?<\/loc>/);
+const tutorDestination = "https://www.falowen.app/about-us";
+const pagesRedirects = readFileSync("out/_redirects", "utf8").trim().split(/\r?\n/);
+for (const source of ["/tutors", "/tutors/", "/tutors.html"]) {
+  assert.ok(pagesRedirects.includes(`${source} ${tutorDestination} 301`), `Missing Cloudflare redirect for ${source}`);
+}
+const vercelRedirects = JSON.parse(readFileSync("vercel.json", "utf8")).redirects;
+for (const source of ["/tutors", "/tutors.html"]) {
+  assert.ok(vercelRedirects.some(rule => rule.source === source && rule.destination === tutorDestination && rule.permanent));
+}
+console.log("Retired tutor page is absent from the static export and sitemap; permanent redirects are configured.");
