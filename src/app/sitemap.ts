@@ -25,7 +25,6 @@ const staticRoutes = [
   { path: "success-stories", changeFrequency: "monthly", priority: 0.65 },
   { path: "falowen", changeFrequency: "monthly", priority: 0.7 },
   { path: "reviews", changeFrequency: "monthly", priority: 0.65 },
-  { path: "tutors", changeFrequency: "monthly", priority: 0.65 },
   { path: "free-lessons", changeFrequency: "monthly", priority: 0.6 },
   { path: "travel-checklist", changeFrequency: "monthly", priority: 0.6 },
   { path: "faq", changeFrequency: "monthly", priority: 0.6 },

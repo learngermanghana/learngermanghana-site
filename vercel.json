@@ -13,6 +13,16 @@
       "source": "/free-lessons",
       "destination": "https://www.youtube.com/@LLEAGhana?sub_confirmation=1",
       "permanent": false
+    },
+    {
+      "source": "/tutors",
+      "destination": "https://www.falowen.app/about-us",
+      "permanent": true
+    },
+    {
+      "source": "/tutors.html",
+      "destination": "https://www.falowen.app/about-us",
+      "permanent": true
     }
   ]
 }
